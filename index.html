@@ -212,12 +212,15 @@
       border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-      transition: transform 0.3s, box-shadow 0.3s;
-      cursor: pointer;
+      transition: transform 0.3s;
     }
     .menu-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
     }
     .menu-card .body {
       padding: 1.2rem;
@@ -233,118 +236,6 @@
       font-size: 1.3rem;
       font-weight: 700;
       color: #f68b1f;
-    }
-
-    /* ===== APERÇU ACCUEIL (3 plats) ===== */
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-    }
-    .preview-item {
-      background: #fff;
-      border-radius: 12px;
-      padding: 1.5rem;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      transition: transform 0.3s;
-    }
-    .preview-item:hover {
-      transform: translateY(-4px);
-    }
-    .preview-item h3 {
-      margin: 0.5rem 0;
-      color: #1a3b5d;
-      font-size: 1.1rem;
-    }
-    .preview-item .price {
-      color: #f68b1f;
-      font-weight: 600;
-    }
-
-    /* ===== MODALE ===== */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(5px);
-      z-index: 2000;
-      justify-content: center;
-      align-items: center;
-      padding: 2rem;
-    }
-    .modal-overlay.active {
-      display: flex;
-    }
-    .modal-content {
-      background: #fff;
-      max-width: 550px;
-      width: 100%;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-      animation: modalFade 0.3s ease;
-      position: relative;
-    }
-    @keyframes modalFade {
-      from {
-        opacity: 0;
-        transform: scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-    .modal-body {
-      padding: 2rem;
-    }
-    .modal-body h2 {
-      color: #1a3b5d;
-      font-size: 1.8rem;
-      margin-bottom: 0.5rem;
-      text-align: center;
-    }
-    .modal-body .modal-price {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #f68b1f;
-      margin: 0.5rem 0 1rem;
-      text-align: center;
-    }
-    .modal-body .modal-desc {
-      font-size: 1.05rem;
-      line-height: 1.6;
-      color: #333;
-      text-align: center;
-    }
-    .modal-close {
-      position: absolute;
-      top: 15px;
-      right: 20px;
-      background: rgba(255, 255, 255, 0.9);
-      border: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      font-size: 1.8rem;
-      line-height: 1;
-      cursor: pointer;
-      color: #1a3b5d;
-      font-weight: 700;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-      transition: 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-close:hover {
-      background: #f68b1f;
-      color: #fff;
     }
 
     /* ===== APROPOS ===== */
@@ -446,6 +337,32 @@
       line-height: 1.8;
     }
 
+    /* ===== APERÇU ACCUEIL (3 plats) ===== */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .preview-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .preview-item .icon {
+      font-size: 3rem;
+      line-height: 1;
+    }
+    .preview-item h3 {
+      margin: 0.5rem 0;
+      color: #1a3b5d;
+    }
+    .preview-item .price {
+      color: #f68b1f;
+      font-weight: 600;
+    }
+
     /* ===== FOOTER ===== */
     footer {
       background: #1a3b5d;
@@ -482,9 +399,6 @@
       }
       .section-title {
         font-size: 1.8rem;
-      }
-      .modal-body {
-        padding: 1.5rem;
       }
     }
   </style>
@@ -524,14 +438,17 @@
     <p class="section-sub">Un voyage gustatif au cœur du Faso</p>
     <div class="preview-grid">
       <div class="preview-item">
+        <div class="icon"></div>
         <h3>Riz gras</h3>
         <p class="price">4 500 FCFA</p>
       </div>
       <div class="preview-item">
+        <div class="icon"></div>
         <h3>Poulet bicyclette</h3>
         <p class="price">5 500 FCFA</p>
       </div>
       <div class="preview-item">
+        <div class="icon"></div>
         <h3>Tô sauce gombo</h3>
         <p class="price">3 500 FCFA</p>
       </div>
@@ -544,19 +461,21 @@
   <!-- ===== MENU ===== -->
   <section id="menu" class="container">
     <h1 class="section-title">Notre <span>Menu</span></h1>
-    <p class="section-sub">6 plats typiques du Burkina Faso — Cliquez sur un plat pour voir les détails</p>
+    <p class="section-sub">6 plats typiques du Burkina Faso</p>
 
     <div class="menu-grid">
 
-      <div class="menu-card fade-in" data-nom="Riz gras" data-prix="1 500 FCFA" data-desc="Riz parfumé aux épices, légumes et morceaux de viande tendre.">
+      <div class="menu-card fade-in">
+        <img src="https://placehold.co/600x400/f68b1f/ffffff?text=Riz+Gras" alt="Riz gras" />
         <div class="body">
           <h3>Riz gras</h3>
           <p>Riz parfumé aux épices, légumes et morceaux de viande tendre.</p>
-          <p class="price">1 500 FCFA</p>
+          <p class="price">4 500 FCFA</p>
         </div>
       </div>
 
-      <div class="menu-card fade-in" data-nom="Poulet bicyclette" data-prix="5 500 FCFA" data-desc="Poulet fermier grillé, mariné aux épices locales, servi avec sauce.">
+      <div class="menu-card fade-in">
+        <img src="https://placehold.co/600x400/1a3b5d/ffffff?text=Poulet+Bicyclette" alt="Poulet bicyclette" />
         <div class="body">
           <h3>Poulet bicyclette</h3>
           <p>Poulet fermier grillé, mariné aux épices locales, servi avec sauce.</p>
@@ -564,7 +483,8 @@
         </div>
       </div>
 
-      <div class="menu-card fade-in" data-nom="Tô sauce gombo" data-prix="3 500 FCFA" data-desc="Pâte de mil accompagnée d'une sauce gombo onctueuse et épicée.">
+      <div class="menu-card fade-in">
+        <img src="https://placehold.co/600x400/f68b1f/1a3b5d?text=T%C3%B4+Sauce+Gombo" alt="Tô sauce gombo" />
         <div class="body">
           <h3>Tô sauce gombo</h3>
           <p>Pâte de mil accompagnée d'une sauce gombo onctueuse et épicée.</p>
@@ -572,7 +492,8 @@
         </div>
       </div>
 
-      <div class="menu-card fade-in" data-nom="Brochettes de bœuf" data-prix="4 000 FCFA" data-desc="Brochettes marinées au piment et à l'ail, grillées au feu de bois.">
+      <div class="menu-card fade-in">
+        <img src="https://placehold.co/600x400/1a3b5d/f68b1f?text=Brochettes" alt="Brochettes" />
         <div class="body">
           <h3>Brochettes de bœuf</h3>
           <p>Brochettes marinées au piment et à l'ail, grillées au feu de bois.</p>
@@ -580,7 +501,8 @@
         </div>
       </div>
 
-      <div class="menu-card fade-in" data-nom="Beignets de haricots" data-prix="2 500 FCFA" data-desc="Beignets croustillants à base de haricots, épices et oignons.">
+      <div class="menu-card fade-in">
+        <img src="https://placehold.co/600x400/f68b1f/ffffff?text=Beignets" alt="Beignets" />
         <div class="body">
           <h3>Beignets de haricots</h3>
           <p>Beignets croustillants à base de haricots, épices et oignons.</p>
@@ -588,7 +510,8 @@
         </div>
       </div>
 
-      <div class="menu-card fade-in" data-nom="Sauce arachide" data-prix="4 200 FCFA" data-desc="Sauce onctueuse à la pâte d'arachide, servie avec du riz ou du tô.">
+      <div class="menu-card fade-in">
+        <img src="https://placehold.co/600x400/1a3b5d/ffffff?text=Sauce+Arachide" alt="Sauce arachide" />
         <div class="body">
           <h3>Sauce arachide</h3>
           <p>Sauce onctueuse à la pâte d'arachide, servie avec du riz ou du tô.</p>
@@ -598,18 +521,6 @@
 
     </div>
   </section>
-
-  <!-- ===== MODALE ===== -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal-content">
-      <button class="modal-close" id="modalClose">✕</button>
-      <div class="modal-body">
-        <h2 id="modalNom">Nom du plat</h2>
-        <div class="modal-price" id="modalPrix">Prix</div>
-        <p class="modal-desc" id="modalDesc">Description</p>
-      </div>
-    </div>
-  </div>
 
   <!-- ===== À PROPOS ===== -->
   <section id="apropos" class="container">
@@ -727,49 +638,6 @@
       appearOnScroll.observe(fader);
     });
 
-    // ===== MODALE =====
-    var modalOverlay = document.getElementById('modalOverlay');
-    var modalClose = document.getElementById('modalClose');
-    var modalNom = document.getElementById('modalNom');
-    var modalPrix = document.getElementById('modalPrix');
-    var modalDesc = document.getElementById('modalDesc');
-
-    // Ouvrir la modale au clic sur une carte
-    document.querySelectorAll('.menu-card').forEach(function(card) {
-      card.addEventListener('click', function() {
-        var nom = this.getAttribute('data-nom');
-        var prix = this.getAttribute('data-prix');
-        var desc = this.getAttribute('data-desc');
-
-        modalNom.textContent = nom;
-        modalPrix.textContent = prix;
-        modalDesc.textContent = desc;
-
-        modalOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-
-    // Fermer la modale
-    function closeModal() {
-      modalOverlay.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    modalClose.addEventListener('click', closeModal);
-
-    modalOverlay.addEventListener('click', function(e) {
-      if (e.target === modalOverlay) {
-        closeModal();
-      }
-    });
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        closeModal();
-      }
-    });
-
     // ===== VALIDATION FORMULAIRE =====
     var form = document.getElementById('reservation-form');
 
@@ -797,7 +665,7 @@
         return;
       }
 
-      alert('Réservation confirmée pour ' + nom + ' !\nDate : ' + date + ' à ' + heure + '\nPersonnes : ' + personnes + '\nMerci à bientôt chez Saveurs du Faso !');
+      alert('Reservation confirmee pour ' + nom + ' !\nDate : ' + date + ' a ' + heure + '\nPersonnes : ' + personnes + '\nMerci a bientot chez Saveurs du Faso !');
 
       this.reset();
     });
