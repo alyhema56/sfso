@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saveurs du Faso • Restaurant Africain</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9;
+      color: #1a1a1a;
+      padding-top: 70px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      z-index: 1000;
+      border-bottom: 3px solid #f68b1f;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a3b5d;
+    }
+    .logo span {
+      color: #f68b1f;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: #1a3b5d;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #f68b1f;
+      color: #f68b1f;
+    }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .hamburger span {
+      width: 28px;
+      height: 3px;
+      background: #1a3b5d;
+      border-radius: 3px;
+      transition: 0.3s;
+    }
+
+    /* ===== RESPONSIVE NAV ===== */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        display: none;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .navbar {
+        padding: 0 1rem;
+      }
+    }
+
+    /* ===== BOUTONS ===== */
+    .btn {
+      display: inline-block;
+      background: #f68b1f;
+      color: #fff;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #d97700;
+      transform: scale(1.03);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f68b1f;
+      color: #f68b1f;
+    }
+    .btn-outline:hover {
+      background: #f68b1f;
+      color: #fff;
+    }
+    .btn-white {
+      background: #fff;
+      color: #1a3b5d;
+    }
+    .btn-white:hover {
+      background: #f0f0f0;
+    }
+
+    /* ===== SECTIONS COMMUNES ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      color: #1a3b5d;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .section-title span {
+      color: #f68b1f;
+    }
+    .section-sub {
+      text-align: center;
+      color: #555;
+      margin-bottom: 2.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #1a3b5d 0%, #f68b1f 100%);
+      color: #fff;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 span {
+      color: #fff;
+    }
+    .hero p {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero .sub {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .hero .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    /* ===== CARTES MENU ===== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    .menu-card .body {
+      padding: 1.2rem;
+    }
+    .menu-card .body h3 {
+      color: #1a3b5d;
+    }
+    .menu-card .body p {
+      color: #555;
+      margin: 0.5rem 0;
+    }
+    .menu-card .body .price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f68b1f;
+    }
+
+    /* ===== APERÇU ACCUEIL (3 plats) ===== */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .preview-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s;
+    }
+    .preview-item:hover {
+      transform: translateY(-4px);
+    }
+    .preview-item h3 {
+      margin: 0.5rem 0;
+      color: #1a3b5d;
+      font-size: 1.1rem;
+    }
+    .preview-item .price {
+      color: #f68b1f;
+      font-weight: 600;
+    }
+
+    /* ===== MODALE ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #fff;
+      max-width: 550px;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      animation: modalFade 0.3s ease;
+      position: relative;
+    }
+    @keyframes modalFade {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .modal-body {
+      padding: 2rem;
+    }
+    .modal-body h2 {
+      color: #1a3b5d;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .modal-body .modal-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f68b1f;
+      margin: 0.5rem 0 1rem;
+      text-align: center;
+    }
+    .modal-body .modal-desc {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #333;
+      text-align: center;
+    }
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #1a3b5d;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      background: #f68b1f;
+      color: #fff;
+    }
+
+    /* ===== APROPOS ===== */
+    .apropos-box {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    .apropos-box p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .apropos-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .apropos-stats .stat {
+      background: #f68b1f10;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+    .apropos-stats .stat .label {
+      font-weight: 600;
+      color: #1a3b5d;
+    }
+    .apropos-stats .stat .value {
+      color: #555;
+      margin-top: 0.2rem;
+    }
+
+    /* ===== RESERVATION ===== */
+    .reservation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .reservation-grid .form-box {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    .reservation-grid .form-box label {
+      font-weight: 600;
+      color: #1a3b5d;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    .reservation-grid .form-box label:first-of-type {
+      margin-top: 0;
+    }
+    .reservation-grid .form-box input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-top: 0.3rem;
+      font-size: 1rem;
+    }
+    .reservation-grid .form-box input:focus {
+      border-color: #f68b1f;
+      outline: none;
+    }
+    .reservation-grid .form-box .btn {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .info-box {
+      background: #1a3b5d;
+      color: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+    }
+    .info-box h2 {
+      color: #f68b1f;
+      margin-bottom: 1.5rem;
+    }
+    .info-box ul {
+      list-style: none;
+      font-size: 1.1rem;
+      line-height: 2.2;
+    }
+    .info-box hr {
+      border-color: #f68b1f44;
+      margin: 1.5rem 0;
+    }
+    .info-box .contact {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      line-height: 1.8;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1a3b5d;
+      color: #fff;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    footer span {
+      color: #f68b1f;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .reservation-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .modal-body {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">Saveurs <span>du Faso</span></div>
+    <ul class="nav-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#reservation">Réservation</a></li>
+    </ul>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ===== ACCUEIL ===== -->
+  <section id="accueil" class="hero">
+    <div class="fade-in">
+      <h1>Saveurs <span>du Faso</span></h1>
+      <p>Cuisine authentique du Burkina Faso</p>
+      <p class="sub">Découvrez l'âme de la cuisine burkinabè dans un cadre chaleureux et moderne.</p>
+      <div class="btn-group">
+        <a href="#reservation" class="btn btn-white">Réserver une table</a>
+        <a href="#menu" class="btn btn-outline" style="border-color:#fff; color:#fff;">Voir le menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APERÇU 3 PLATS ===== -->
+  <section class="container fade-in">
+    <h2 class="section-title">Nos <span>spécialités</span></h2>
+    <p class="section-sub">Un voyage gustatif au cœur du Faso</p>
+    <div class="preview-grid">
+      <div class="preview-item">
+        <h3>Riz gras</h3>
+        <p class="price">4 500 FCFA</p>
+      </div>
+      <div class="preview-item">
+        <h3>Poulet bicyclette</h3>
+        <p class="price">5 500 FCFA</p>
+      </div>
+      <div class="preview-item">
+        <h3>Tô sauce gombo</h3>
+        <p class="price">3 500 FCFA</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="#menu" class="btn">Découvrir tout le menu</a>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section id="menu" class="container">
+    <h1 class="section-title">Notre <span>Menu</span></h1>
+    <p class="section-sub">6 plats typiques du Burkina Faso — Cliquez sur un plat pour voir les détails</p>
+
+    <div class="menu-grid">
+
+      <div class="menu-card fade-in" data-nom="Riz gras" data-prix="1 500 FCFA" data-desc="Riz parfumé aux épices, légumes et morceaux de viande tendre.">
+        <div class="body">
+          <h3>Riz gras</h3>
+          <p>Riz parfumé aux épices, légumes et morceaux de viande tendre.</p>
+          <p class="price">1 500 FCFA</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in" data-nom="Poulet bicyclette" data-prix="5 500 FCFA" data-desc="Poulet fermier grillé, mariné aux épices locales, servi avec sauce.">
+        <div class="body">
+          <h3>Poulet bicyclette</h3>
+          <p>Poulet fermier grillé, mariné aux épices locales, servi avec sauce.</p>
+          <p class="price">5 500 FCFA</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in" data-nom="Tô sauce gombo" data-prix="3 500 FCFA" data-desc="Pâte de mil accompagnée d'une sauce gombo onctueuse et épicée.">
+        <div class="body">
+          <h3>Tô sauce gombo</h3>
+          <p>Pâte de mil accompagnée d'une sauce gombo onctueuse et épicée.</p>
+          <p class="price">3 500 FCFA</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in" data-nom="Brochettes de bœuf" data-prix="4 000 FCFA" data-desc="Brochettes marinées au piment et à l'ail, grillées au feu de bois.">
+        <div class="body">
+          <h3>Brochettes de bœuf</h3>
+          <p>Brochettes marinées au piment et à l'ail, grillées au feu de bois.</p>
+          <p class="price">4 000 FCFA</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in" data-nom="Beignets de haricots" data-prix="2 500 FCFA" data-desc="Beignets croustillants à base de haricots, épices et oignons.">
+        <div class="body">
+          <h3>Beignets de haricots</h3>
+          <p>Beignets croustillants à base de haricots, épices et oignons.</p>
+          <p class="price">2 500 FCFA</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in" data-nom="Sauce arachide" data-prix="4 200 FCFA" data-desc="Sauce onctueuse à la pâte d'arachide, servie avec du riz ou du tô.">
+        <div class="body">
+          <h3>Sauce arachide</h3>
+          <p>Sauce onctueuse à la pâte d'arachide, servie avec du riz ou du tô.</p>
+          <p class="price">4 200 FCFA</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MODALE ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-body">
+        <h2 id="modalNom">Nom du plat</h2>
+        <div class="modal-price" id="modalPrix">Prix</div>
+        <p class="modal-desc" id="modalDesc">Description</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== À PROPOS ===== -->
+  <section id="apropos" class="container">
+    <h1 class="section-title">À propos de <span>Saveurs du Faso</span></h1>
+    <div class="apropos-box fade-in">
+      <p>
+        <strong>Saveurs du Faso</strong> est un restaurant familial situé au cœur de Ouagadougou.
+        Notre mission est de faire découvrir la richesse de la cuisine burkinabè à travers des plats authentiques, préparés avec des ingrédients frais et locaux.
+      </p>
+      <p>
+        Notre chef <strong>Ali Hema</strong>, formé à la tradition culinaire du Faso, met un point d'honneur à respecter les recettes ancestrales tout en apportant une touche de modernité dans la présentation.
+      </p>
+      <div class="apropos-stats">
+        <div class="stat">
+          <div class="label">Chef</div>
+          <div class="value">Ali Hema</div>
+        </div>
+        <div class="stat">
+          <div class="label">Ouvert depuis</div>
+          <div class="value">2018</div>
+        </div>
+        <div class="stat">
+          <div class="label">Spécialité</div>
+          <div class="value">Cuisine traditionnelle</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RÉSERVATION ===== -->
+  <section id="reservation" class="container">
+    <h1 class="section-title">Réserver une <span>table</span></h1>
+
+    <div class="reservation-grid">
+
+      <!-- Formulaire -->
+      <div class="form-box fade-in">
+        <form id="reservation-form">
+          <label>Nom complet *</label>
+          <input type="text" id="nom" placeholder="Votre nom" required />
+
+          <label>Téléphone *</label>
+          <input type="tel" id="tel" placeholder="Ex: 70 12 34 56" required />
+
+          <label>Date *</label>
+          <input type="date" id="date" required />
+
+          <label>Heure *</label>
+          <input type="time" id="heure" required />
+
+          <label>Nombre de personnes *</label>
+          <input type="number" id="personnes" min="1" max="20" placeholder="Ex: 4" required />
+
+          <button type="submit" class="btn">Confirmer la réservation</button>
+        </form>
+      </div>
+
+      <!-- Horaires & infos -->
+      <div class="info-box fade-in">
+        <h2>Horaires d'ouverture</h2>
+        <ul>
+          <li><strong>Lundi - Vendredi</strong> : 11h00 – 14h30 / 18h30 – 23h00</li>
+          <li><strong>Samedi</strong> : 11h00 – 23h00 (service continu)</li>
+          <li><strong>Dimanche</strong> : 12h00 – 22h00</li>
+        </ul>
+        <hr />
+        <div class="contact">
+          Avenue Kwame Nkrumah, Ouagadougou<br />
+          +226 70 12 34 56<br />
+          contact@saveursdufaso.bf
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2026 <span>Saveurs du Faso</span> &bull; Ouagadougou, Burkina Faso</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== MENU HAMBURGER =====
+    var hamburger = document.querySelector('.hamburger');
+    var navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ===== ANIMATION FADE-IN =====
+    var faders = document.querySelectorAll('.fade-in');
+
+    var appearOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    var appearOnScroll = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, appearOptions);
+
+    faders.forEach(function(fader) {
+      appearOnScroll.observe(fader);
+    });
+
+    // ===== MODALE =====
+    var modalOverlay = document.getElementById('modalOverlay');
+    var modalClose = document.getElementById('modalClose');
+    var modalNom = document.getElementById('modalNom');
+    var modalPrix = document.getElementById('modalPrix');
+    var modalDesc = document.getElementById('modalDesc');
+
+    // Ouvrir la modale au clic sur une carte
+    document.querySelectorAll('.menu-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var nom = this.getAttribute('data-nom');
+        var prix = this.getAttribute('data-prix');
+        var desc = this.getAttribute('data-desc');
+
+        modalNom.textContent = nom;
+        modalPrix.textContent = prix;
+        modalDesc.textContent = desc;
+
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    // Fermer la modale
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+
+    modalOverlay.addEventListener('click', function(e) {
+      if (e.target === modalOverlay) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // ===== VALIDATION FORMULAIRE =====
+    var form = document.getElementById('reservation-form');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      var nom = document.getElementById('nom').value.trim();
+      var tel = document.getElementById('tel').value.trim();
+      var date = document.getElementById('date').value;
+      var heure = document.getElementById('heure').value;
+      var personnes = document.getElementById('personnes').value;
+
+      if (!nom || !tel || !date || !heure || !personnes) {
+        alert('Veuillez remplir tous les champs.');
+        return;
+      }
+
+      if (isNaN(tel) || tel.length < 8) {
+        alert('Veuillez entrer un numéro de téléphone valide (au moins 8 chiffres).');
+        return;
+      }
+
+      if (personnes < 1 || personnes > 20) {
+        alert('Le nombre de personnes doit être entre 1 et 20.');
+        return;
+      }
+
+      alert('Réservation confirmée pour ' + nom + ' !\nDate : ' + date + ' à ' + heure + '\nPersonnes : ' + personnes + '\nMerci à bientôt chez Saveurs du Faso !');
+
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
